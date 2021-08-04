@@ -201,3 +201,93 @@ Change the TLS section to be the following, where is replaced with the domain yo
 ```
 
 Now that you are in your Config file, edit the server.port to be 443. This is the HTTPS default port. Now save and exit with Escape then type ':wq' and press enter. Just rerun your server and check that HTTPS is working.
+
+## Step 7: Connecting to Your Pi
+![](https://i.imgur.com/PVWVXpf.png)
+
+Download the Raspberry Pi Imager [here](https://www.raspberrypi.org/software/). Using this, Install Raspberry Pi Os Lite on your SD Card. Now remount the card. On the boot partition, make a new file named wpa_supplicant.conf and put the following text in it.
+
+```
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+country=2 letter ISO 3166-1 country code here
+update_config=1
+
+
+network={
+	ssid="Name of your wireless LAN"
+	psk="Password for your wireless LAN"
+}
+```
+
+Now create a file named 'ssh' with no contents to enable ssh. Just put the card back into your pi, and it should join the network after booting.
+
+Now you just have to connect to it over ssh. To do this, repeat the same steps to use ssh as in step 3 but connect to 'pi@raspberrypi.local'. The default password is raspberry.
+
+## Step 8: Setting Up Your Pi
+![](https://i.imgur.com/TREjpEw.png)
+
+Now we will be setting up the software on the Raspberry Pi. Like before, we will be creating a new user account and adding it to the sudoers group, like in step 4. Keep in mind, the default password for the pi user is 'raspberry'. When running visudo add the line 'watertemp ALL=(ALL:ALL) ALL'.
+
+```
+$ sudo adduser watertemp
+$ sudo visudo
+$ su watertemp
+$ cd ~
+```
+
+Now to install the software.
+
+First, run the following command to install needed packages.
+
+```
+$ sudo apt install -y git vim
+```
+
+To install Cargo (used for compileing / running server software) use this command. When it asks what to do, select option 1.
+
+```
+$ curl https://sh.rustup.rs -sSf | sh
+```
+
+Now restart your shell, so the environment variables are updated. Run the exit command, then login to your pi again.
+
+```
+$ exit
+```
+
+Check that cargo is working now by running this command:
+
+```
+$ cargo -V
+cargo 1.53.0 (4369396ce 2021-04-27)
+```
+
+If it gives version info, then it should all be good!
+
+Now we will download the code for the sensor server.
+
+```
+$ git clone https://github.com/Basicprogrammer10/WaterTemp.git
+```
+
+To start building my software, run this command. Keep in ind that it can take about 50 min to build on a Raspberry Pi.
+
+```
+$ cd ~/WaterTemp/sensor_Interface && cargo build --release
+```
+
+Once that is done, start it up in debug mode with this command. Debug mode means it will just use random values for the current temperature.
+
+```
+$ cd ~/WaterTemp/sensor_Interface && ./target/release/sensor_interface --debug
+```
+
+If all goes well, it will say
+
+```
+[*] Starting Sensor Interface [v0.7] LOGGING DEBUG
+[*] Device ID: 28-00000bdf4372
+[*] Serving on: 127.0.0.1:3030
+```
+
+# TODO: Add Step 9-17
