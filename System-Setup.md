@@ -2,7 +2,7 @@ This will detail the setup of this system.
 
 This is based off of my Instructables page [here](https://www.instructables.com/Water-Temperature-Monitor/)
 
-# Step 1: Getting Supplies
+## Step 1: Getting Supplies
 ![](https://i.imgur.com/SbicHuG.png)
 ![](https://i.imgur.com/9ngxnpP.jpeg)
 
@@ -37,7 +37,7 @@ These are some tools needed to make the project that are not in the Adafruit lis
 - Computer (Or phone if you really like typing on tiny keyboards)
 ```
 
-# Step 2: Getting a VPS
+## Step 2: Getting a VPS
 ![](https://i.imgur.com/IG5eROD.png)
 ![](https://i.imgur.com/umugvjt.png)
 
@@ -56,7 +56,7 @@ Once all the settings are correct, you can click Deploy Now!
 
 Now just wait a few minutes for the OS to install.
 
-# Step 3: Logging Into the Server
+## Step 3: Logging Into the Server
 ![](https://i.imgur.com/7byBvN0.png)
 ![](https://i.imgur.com/6rB6KiG.png)
 
@@ -78,7 +78,7 @@ Once you have downloaded and installed PuTTY open it. Then go back to the page o
 
 If you get a welcome message, you have done everything correctly 🙂
 
-# Step 4: Basic Server Setup
+## Step 4: Basic Server Setup
 ![](https://i.imgur.com/x14iJVv.png)
 
 Now we will create a user account to run the web server in.
@@ -115,7 +115,7 @@ Now we will log in to the watertemp account using the following command.
 
 You will now be in the watertemp user!
 
-# Step 5: Installing Software
+## Step 5: Installing Software
 ![](https://i.imgur.com/5IhxHmo.png)
 
 Now we will install my code on to this VPS to get the website up and running!
@@ -175,7 +175,7 @@ cd ~/WaterTemp/api && sudo node src
 
 This may ask for your password again. If all goes well, you should see '💧 Starting Water Temp Server! v0.4'. Now test the website by putting the IP address from Vultr into your web browser. You should see the webpage!
 
-# Step 6: Setting Up TLS (Optional)
+## Step 6: Setting Up TLS (Optional)
 ![](https://i.imgur.com/hcVntqw.png)
 
 Now that you have the basic web server setup, you may be able to use Let's Encrypt to generate a TLS cert to let you use your site over HTTPS.
@@ -202,7 +202,7 @@ Change the TLS section to be the following, where is replaced with the domain yo
 
 Now that you are in your Config file, edit the server.port to be 443. This is the HTTPS default port. Now save and exit with Escape then type ':wq' and press enter. Just rerun your server and check that HTTPS is working.
 
-# Step 7: Connecting to Your Pi
+## Step 7: Connecting to Your Pi
 ![](https://i.imgur.com/PVWVXpf.png)
 
 Download the Raspberry Pi Imager [here](https://www.raspberrypi.org/software/). Using this, Install Raspberry Pi Os Lite on your SD Card. Now remount the card. On the boot partition, make a new file named wpa_supplicant.conf and put the following text in it.
@@ -223,7 +223,7 @@ Now create a file named 'ssh' with no contents to enable ssh. Just put the card 
 
 Now you just have to connect to it over ssh. To do this, repeat the same steps to use ssh as in step 3 but connect to 'pi@raspberrypi.local'. The default password is raspberry.
 
-# Step 8: Setting Up Your Pi
+## Step 8: Setting Up Your Pi
 ![](https://i.imgur.com/TREjpEw.png)
 
 Now we will be setting up the software on the Raspberry Pi. Like before, we will be creating a new user account and adding it to the sudoers group, like in step 4. Keep in mind, the default password for the pi user is 'raspberry'. When running visudo add the line 'watertemp ALL=(ALL:ALL) ALL'.
